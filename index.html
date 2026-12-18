@@ -1,0 +1,772 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Your 2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#FBF6EE; --ink:#222222; --soft:#6E6A72;
+    --accent:#7B5EA7; --accent2:#3F8296; --wash:#F4F0F8;
+    --rule:#E4DDEC; --line:#C9A227;
+    --rp:#FCF8F2; --ri:#2C2731; --rb:#171320;
+    --ra:#7B5EA7; --ra2:#3F8296; --rg:#C0972A;
+    --rr:rgba(123,94,167,.26); --rw:rgba(160,140,210,.10); --rgh:rgba(123,94,167,.12); --rs:#6E6678;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{min-height:100%}
+  body{font-family:'Inter',-apple-system,sans-serif;color:var(--ink);background:var(--paper);
+    -webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body.reading{background:var(--rp)}
+
+  /* ===== landing ===== */
+  .setup{max-width:560px;margin:0 auto;padding:36px 16px 70px;text-align:center}
+  .art{width:230px;max-width:64%;display:block;margin:0 auto 20px;border-radius:6px}
+  .kicker{font-size:10.5px;font-weight:600;letter-spacing:.34em;text-transform:uppercase;
+    color:var(--accent);margin-bottom:14px}
+  h1{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:50px;line-height:1;
+    letter-spacing:.04em}
+  h1 .m{color:var(--accent2)} h1 .p{color:var(--accent)}
+  .toprule{width:120px;height:1px;background:var(--line);margin:20px auto 0}
+  .sub{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:19px;
+    color:var(--soft);margin:14px 0 26px}
+  .steps{text-align:left;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);
+    padding:18px 4px;margin-bottom:26px}
+  .steps li{list-style:none;display:grid;grid-template-columns:30px 1fr;font-size:14.5px;
+    line-height:1.62;margin:8px 0}
+  .steps li span{font-family:'Cormorant Garamond',serif;font-size:24px;line-height:1.2;color:var(--accent)}
+  button{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;
+    padding:17px 26px;border-radius:999px;cursor:pointer;border:1px solid var(--accent);
+    font:600 12.5px 'Inter',sans-serif;letter-spacing:.2em;text-transform:uppercase;
+    background:var(--accent);color:var(--paper);transition:transform .25s ease,background .25s ease}
+  button:hover{transform:translateY(-2px);background:var(--accent2)}
+  button.line{background:var(--wash);color:var(--accent)}
+  button.done{background:#5E7D5A;border-color:#5E7D5A;color:#F2F6EF}
+  .gap{height:12px}
+  .toast{min-height:22px;margin-top:14px;font-size:13.5px;color:var(--soft);line-height:1.5}
+  .foot{margin-top:22px;font-family:'Cormorant Garamond',serif;font-style:italic;
+    font-size:17px;color:var(--accent)}
+  .divider{display:flex;align-items:center;gap:14px;margin:44px 0 26px;
+    font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--soft)}
+  .divider::before,.divider::after{content:"";flex:1;height:1px;background:var(--rule)}
+  .styler{text-align:left}
+  .styler h2{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:30px;
+    text-align:center;margin-bottom:8px}
+  .styler .lead{text-align:center;font-family:'Cormorant Garamond',serif;font-style:italic;
+    font-size:17px;color:var(--soft);margin-bottom:8px}
+  .styler .caveat{text-align:center;font-size:13px;line-height:1.6;color:var(--soft);
+    margin:0 auto 12px;max-width:430px}
+  label{display:block;font-size:10px;letter-spacing:.2em;text-transform:uppercase;
+    color:var(--accent);margin:0 0 6px;font-weight:600}
+  input,textarea{width:100%;background:#fff;color:var(--ink);border:1px solid var(--rule);
+    border-radius:6px;padding:11px 13px;font-family:'EB Garamond',Georgia,serif;
+    font-size:15.5px;line-height:1.55}
+  textarea{min-height:170px;resize:vertical}
+  input:focus,textarea:focus{outline:none;border-color:var(--accent)}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+  .field{margin-bottom:14px}
+  .privacy{font-size:12.5px;color:var(--soft);line-height:1.6;margin-top:14px;text-align:center}
+  .stylermsg{min-height:20px;margin-top:12px;text-align:center;font-size:13.5px;
+    line-height:1.5;color:var(--accent);font-weight:500}
+
+  /* ===== the reading ===== */
+  .paper{display:none;max-width:172mm;margin:0 auto;padding:22px 16px 70px;
+    font-family:'EB Garamond',Georgia,serif;color:var(--ri)}
+  .paper.on{display:block}
+  .toolbar{position:sticky;top:0;z-index:9;background:var(--rp);
+    border-bottom:1px solid var(--rr);padding:12px 0 14px;margin-bottom:10px;
+    display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+  .toolbar button{width:auto;padding:11px 24px;font-size:11px;
+    background:var(--ra);color:var(--rp);border-color:var(--ra)}
+  .toolbar button.ghost{background:transparent;color:var(--ra)}
+
+  .cover{text-align:center;padding:26px 0 54px;margin-bottom:46px;
+    border-bottom:1px solid var(--rr)}
+  .cover img{width:112px;opacity:.95;margin-bottom:26px}
+  .cover .t{font-family:'Cormorant Garamond',serif;font-weight:400;font-size:54px;
+    color:var(--ra);letter-spacing:.055em;line-height:1.02}
+  .cover .cline{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:17px;
+    color:var(--rs);margin-top:14px}
+  .cover .crule{width:60px;height:1px;background:var(--rg);margin:22px auto}
+  .cover .who{font-family:'Cormorant Garamond',serif;font-size:23px;color:var(--rb);
+    letter-spacing:.14em;text-transform:uppercase}
+  .cover .line{font-size:9.5px;letter-spacing:.3em;text-transform:uppercase;
+    color:var(--rs);margin-top:24px}
+
+  .orn{text-align:center;color:var(--rg);font-size:15px;margin:44px 0 6px;letter-spacing:.5em}
+  h2.chapter{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:29px;
+    color:var(--ra);margin:10px 0 18px;letter-spacing:.012em;line-height:1.18;
+    position:relative;padding-bottom:12px;page-break-after:avoid;break-after:avoid}
+  h2.chapter::after{content:"";position:absolute;left:0;bottom:0;width:46px;height:1px;
+    background:var(--rg)}
+  h2.chapter .num{position:absolute;right:0;top:-14px;font-size:50px;color:var(--rgh);
+    font-weight:600;letter-spacing:0;line-height:1}
+  h3{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:17px;color:var(--ra);
+    margin:28px 0 7px;letter-spacing:.02em;page-break-after:avoid;break-after:avoid}
+  p{font-size:15.8px;line-height:1.78;margin-bottom:12px;orphans:2;widows:2}
+  strong{color:var(--rb);font-weight:500}
+  em{color:var(--rb)}
+  p.opens::first-letter{float:left;font-family:'Cormorant Garamond',serif;font-weight:500;
+    font-size:58px;line-height:.82;color:var(--ra);margin:5px 9px 0 0}
+
+  .facts{border-top:1px solid var(--rr);border-bottom:1px solid var(--rr);
+    background:var(--rw);padding:6px 16px;margin:18px 0 22px;break-inside:avoid}
+  .facts div{display:grid;grid-template-columns:auto 1fr;gap:12px;font-size:14.3px;
+    line-height:1.6;padding:7px 0;border-bottom:1px solid var(--rr)}
+  .facts div:last-child{border-bottom:none}
+  .facts b{font-family:'Inter',sans-serif;font-size:9.5px;letter-spacing:.15em;
+    text-transform:uppercase;color:var(--ra);font-weight:600;padding-top:4px;white-space:nowrap}
+
+  blockquote{margin:30px 0;padding:0 18px;text-align:center;break-inside:avoid}
+  blockquote p{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:300;
+    font-size:23px;line-height:1.42;color:var(--ra2);margin:0}
+  blockquote::before{content:"\2726";display:block;color:var(--rg);
+    font-size:12px;margin-bottom:14px}
+  blockquote::after{content:"";display:block;width:46px;height:1px;background:var(--rg);
+    margin:16px auto 0}
+
+  .take{border-left:2px solid var(--ra);padding:4px 0 4px 18px;margin:22px 0;break-inside:avoid}
+  .take .hd{font-family:'Inter',sans-serif;font-size:9.5px;letter-spacing:.24em;
+    text-transform:uppercase;color:var(--ra);margin-bottom:9px}
+  .take ul{list-style:none}
+  .take li{font-size:14.6px;line-height:1.62;padding:4px 0 4px 16px;position:relative}
+  .take li::before{content:"";position:absolute;left:0;top:12px;width:7px;height:1px;background:var(--rg)}
+
+  .key{background:var(--rw);border-top:1px solid var(--rg);padding:14px 18px;
+    margin:22px 0;break-inside:avoid}
+  .key .hd{font-family:'Inter',sans-serif;font-size:9px;letter-spacing:.24em;
+    text-transform:uppercase;color:var(--ra);margin-bottom:6px}
+  .key p{margin:0;font-size:15.4px;font-style:italic}
+
+  .conv{border:1px solid var(--rr);padding:18px 20px;margin:24px 0;break-inside:avoid}
+  .conv .three{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;
+    padding-bottom:14px;margin-bottom:14px;border-bottom:1px solid var(--rr)}
+  .conv .three div span{display:block;font-family:'Inter',sans-serif;font-size:8.5px;
+    letter-spacing:.18em;text-transform:uppercase;color:var(--ra);margin-bottom:5px}
+  .conv .three div{font-size:13.4px;line-height:1.52}
+  .conv .all{font-family:'Cormorant Garamond',serif;font-size:20px;font-style:italic;
+    color:var(--rb);text-align:center;line-height:1.4}
+
+  .coin{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:24px 0;break-inside:avoid}
+  .coin div{border-top:1px solid var(--rg);padding:12px 0 0}
+  .coin div span{display:block;font-family:'Inter',sans-serif;font-size:9px;
+    letter-spacing:.2em;text-transform:uppercase;color:var(--ra);margin-bottom:7px}
+  .coin div p{font-size:14.2px;margin:0;line-height:1.62}
+
+  .spectrum{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:9px;
+    align-items:center;margin:22px 0;text-align:center;break-inside:avoid}
+  .spectrum s{text-decoration:none;font-size:13.4px;color:var(--rs);
+    border:1px solid var(--rr);padding:9px 6px}
+  .spectrum s.gift{color:var(--rp);background:var(--ra);font-weight:500;border-color:var(--ra)}
+  .spectrum i{color:var(--rg);font-style:normal}
+
+  .cards div{display:grid;grid-template-columns:36px 1fr;gap:12px;padding:11px 0;
+    border-top:1px solid var(--rr);break-inside:avoid}
+  .cards div:last-child{border-bottom:1px solid var(--rr)}
+  .cards b{font-family:'Cormorant Garamond',serif;font-size:25px;color:var(--ra);font-weight:400}
+  .cards p{margin:0;font-size:14.6px;padding-top:5px;line-height:1.6}
+
+  .check{border:1px solid var(--rr);padding:15px 18px;margin:22px 0;break-inside:avoid}
+  .check li{list-style:none;font-size:14.6px;line-height:1.62;padding:6px 0 6px 25px;position:relative}
+  .check li::before{content:"";position:absolute;left:0;top:10px;width:10px;height:10px;
+    border:1px solid var(--ra)}
+
+  ul.plain{margin:0 0 13px 19px}
+  ul.plain li{font-size:15.4px;line-height:1.7;padding:3px 0}
+
+  .endnote{text-align:center;font-size:9.5px;letter-spacing:.32em;text-transform:uppercase;
+    color:var(--ra);margin-top:54px;padding-top:26px;border-top:1px solid var(--rr)}
+
+  @media print{
+    @page{size:A4;margin:18mm 17mm}
+    .setup,.toolbar{display:none!important}
+    html,body{background:var(--rp)!important}
+    .paper{max-width:none;padding:0;margin:0}
+    .cover{page-break-after:always;padding-top:50mm;border-bottom:none}
+    h2.chapter{page-break-after:avoid}
+    .orn{page-break-before:auto}
+  }
+  @media (max-width:560px){
+    h1{font-size:40px} .sub{font-size:17px} .row{grid-template-columns:1fr}
+    .cover .t{font-size:40px} h2.chapter{font-size:25px}
+    .conv .three,.coin{grid-template-columns:1fr}
+    .spectrum{grid-template-columns:1fr;gap:4px} .spectrum i{display:none}
+  }
+
+  .calc{text-align:left;margin:0 0 22px}
+  .person{border:1px solid var(--rule);border-radius:10px;padding:16px 14px 4px;margin-bottom:16px;background:var(--wash)}
+  .person h3{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:22px;margin:0 0 12px;color:var(--accent)}
+  .unsure{display:flex;align-items:center;gap:8px;font-size:13.5px;color:var(--soft);margin:-4px 0 12px;
+    text-transform:none;letter-spacing:0;font-weight:400;font-family:"Inter",sans-serif}
+  .unsure input{width:auto}
+  select{width:100%;background:#fff;color:var(--ink);border:1px solid var(--rule);border-radius:6px;padding:11px 13px;
+    font-family:'EB Garamond',Georgia,serif;font-size:15.5px}
+  .places{display:none;border:1px solid var(--rule);border-radius:6px;margin-top:6px;background:#fff;overflow:hidden}
+  .places.on{display:block}
+  .places button{all:unset;display:block;width:100%;box-sizing:border-box;padding:10px 13px;cursor:pointer;
+    font-family:'EB Garamond',Georgia,serif;font-size:15px;color:var(--ink);border-bottom:1px solid var(--rule)}
+  .places button:last-child{border-bottom:none}
+  .places button:hover,.places button:focus{background:var(--wash)}
+  .places small{color:var(--soft);font-size:13px}
+  .calcmsg{min-height:20px;margin-top:12px;text-align:center;font-size:13.5px;line-height:1.5;color:var(--accent);font-weight:500}
+  .glance{display:none;text-align:center;font-family:'Cormorant Garamond',serif;font-size:19px;line-height:1.5;
+    color:var(--ink);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:14px 6px;margin-top:6px}
+  .glance.on{display:block}
+  .glance .warn{display:block;font-family:'Inter',sans-serif;font-size:13px;color:#9C2E27;margin-top:8px;line-height:1.5}
+  .raw{display:none;margin-top:10px;font-size:13px;color:var(--soft)}
+  .raw.on{display:block}
+  .raw summary{cursor:pointer;text-align:center;letter-spacing:.06em}
+  .raw pre{white-space:pre-wrap;font-size:11.5px;line-height:1.45;background:#fff;border:1px solid var(--rule);
+    border-radius:6px;padding:12px;margin-top:8px;max-height:360px;overflow:auto;color:var(--ink)}
+  #after{display:none} #after.on{display:block}
+
+  .y27note{font-size:12.5px;line-height:1.55;color:var(--soft);margin:14px 0 0;text-align:left}
+  .more{margin:34px 0 0}.more h3{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:22px;text-align:center;margin:0 0 12px}
+  .mgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .mcard{display:block;text-decoration:none;color:inherit;border:1px solid var(--rule);border-radius:10px;padding:12px 14px;background:#fff}
+  .mcard b{display:block;font-family:'Cormorant Garamond',serif;font-size:19px;font-weight:500;color:var(--accent)}
+  .mcard span{display:block;font-size:13px;line-height:1.45;margin:3px 0 6px}.mcard i{font-style:normal;font-size:12px;font-weight:600;color:var(--accent)}
+  #out .more,#out .y27note{break-inside:avoid}#out .y27note{color:var(--rs);font-size:.82em;margin-top:40px}
+  #out .mcard{border-color:var(--rr);background:transparent}#out .mcard b,#out .mcard i{color:var(--ra, #7B5EA7)}
+  @media(max-width:520px){.mgrid{grid-template-columns:1fr}}
+  .sky{color:var(--rs);font-size:.82em;font-style:italic}
+</style>
+</head>
+<body>
+
+<main class="setup" id="setup">
+  <img class="art" src="cover.jpg" alt="">
+  <div class="kicker">Beyond the Symbol &nbsp;&middot;&nbsp; Your 2027</div>
+  <h1>Your 2027</h1>
+  <div class="toprule"></div>
+  <p class="sub">Your birth details in, your whole year out</p>
+
+  <ol class="steps"><li><span>1</span><div>Fill in <b>your birth details</b> below and press <b>Calculate my 2027</b>.</div></li><li><span>2</span><div>Tap <b>Open in ChatGPT</b>, or copy everything and paste it into <b>Claude</b>.</div></li><li><span>3</span><div>When it asks <b>Shall I continue?</b>, answer <b>yes</b>. Three messages and your year is written.</div></li><li><span>4</span><div>Paste the three messages into <b>Make it beautiful</b> below and save your PDF.</div></li></ol>
+
+  <section class="calc" id="calc">
+    <div class="field"><label for="meName">Your first name</label>
+      <input id="meName" autocomplete="off"></div>
+    <div class="row">
+      <div><label for="meDate">Date of birth</label><input id="meDate" type="date" min="1919-04-01" max="2040-12-31"></div>
+      <div><label for="meTime">Time of birth</label><input id="meTime" type="time"></div>
+    </div>
+    <div class="field"><label for="meCity">City of birth</label>
+      <input id="meCity" placeholder="Start typing, then pick it from the list" autocomplete="off">
+      <div class="places" id="mePlaces"></div>
+    </div>
+    <div class="field"><label for="meHouses">Houses</label>
+      <select id="meHouses"><option value="">Whole sign (what we use, recommended)</option><option value="placidus">Placidus</option></select></div>
+    <button id="calcBtn" type="button">Calculate my 2027</button>
+    <p class="calcmsg" id="calcMsg" aria-live="polite"></p>
+    <div class="glance" id="glance"></div>
+    <details class="raw" id="raw"><summary>See what was calculated</summary><pre id="rawText"></pre></details>
+
+  </section>
+
+  <div id="after">
+  <button id="gptBtn" type="button">Open in ChatGPT &nbsp;&#8599;</button>
+  <div class="gap"></div>
+  <button id="copyBtn" class="line" type="button"><span id="copyLabel">Copy everything</span></button>
+  <div class="gap"></div>
+  <button id="claudeBtn" class="line" type="button">Open in Claude &nbsp;&#8599;</button>
+
+  <div class="toast" id="toast" aria-live="polite"></div>
+  <p class="y27note">* Your year is calculated in whole sign houses, the system we use in our own readings. Prefer Placidus? Choose it under Houses on the Your 2027 page and calculate again.</p>
+  </div>
+  <div class="foot">Seven chapters, written for your chart and your year alone.</div>
+
+  <div class="divider">When your reading is finished</div>
+  <section class="styler">
+    <h2>Make it beautiful</h2>
+    <p class="lead">Paste what the AI wrote. Take away a document worth keeping.</p>
+    <p class="caveat">(Far easier to read than scrolling back through the chat, and the
+    button saves it as a PDF you can keep, print, or read on your phone.)</p>
+    <p class="caveat"><b>Your reading came in two or three messages.</b> Each one has a
+    copy button underneath it in the chat. Press it on the first message, paste here,
+    then do the same for the next, and the next. They join up in order.</p>
+    <div class="row">
+      <div><label for="who">Your name</label><input id="who" autocomplete="off"></div>
+      <div><label for="title">Title on the cover</label><input id="title" value="Your 2027" autocomplete="off"></div>
+    </div>
+    <div class="field">
+      <label for="src">Your reading</label>
+      <textarea id="src" placeholder="Paste the first message here, then the second underneath it, and so on..."></textarea>
+    </div>
+    <button id="go" type="button">Make it beautiful</button>
+    <p class="stylermsg" id="stylermsg" aria-live="polite"></p>
+    <p class="privacy">Birth details never leave your device: the charts are calculated in this page. Only the city names you type are sent to a free map service, to find their coordinates and time zone.<br>Nothing you paste leaves your device. This page has no server: the
+    styling happens in your own browser, and closing the tab forgets all of it.<br>
+    When you print, switch on <b>Background graphics</b> so the colour comes out.</p>
+  </section>
+  <section class="more"><h3>More from Beyond the Symbol</h3><div class="mgrid"><a class="mcard" href="https://beyondthesymbol.gumroad.com/l/your-2027" target="_blank" rel="noopener"><b>Your 2027, made for you</b><span>The same year, written by hand by our astrologer: a full PDF of about 40 pages.</span><i>See it &#8599;</i></a><a class="mcard" href="https://beyondthesymbol.gumroad.com/l/ncflmm" target="_blank" rel="noopener"><b>The Money Map</b><span>Where your work and your money actually live.</span><i>See it &#8599;</i></a><a class="mcard" href="https://beyondthesymbol.gumroad.com/l/beloved" target="_blank" rel="noopener"><b>Beloved</b><span>Your love life, read from your chart, alone or as a couple.</span><i>See it &#8599;</i></a><a class="mcard" href="https://beyondthesymbol.gumroad.com/l/destiny" target="_blank" rel="noopener"><b>Destiny</b><span>The direction your life is pulling you in.</span><i>See it &#8599;</i></a><a class="mcard" href="https://beyondthesymbol.gumroad.com/l/ai-read-my-chart" target="_blank" rel="noopener"><b>AI Read My Chart</b><span>Your whole birth chart, Human Design and Gene Keys, read in one go.</span><i>See it &#8599;</i></a></div></section>
+</main>
+
+<article class="paper" id="paper">
+  <div class="toolbar">
+    <button id="print" type="button">Save as PDF</button>
+    <button id="back" class="ghost" type="button">Back</button>
+  </div>
+  <div id="out"></div>
+  <div class="endnote">Beyond the Symbol</div>
+</article>
+
+<script>
+(function(){
+  var B64 = "";
+  var ENC = [{"salt": "UsAZH4UT/x8qO8LPICC9Jw==", "iv": "960TglGWbU+NK+9V", "ct": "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"}];
+  var LOCKKEY = 'pagelock:your-2027';
+
+  (function(){
+    function b(s){ return Uint8Array.from(atob(s), function(c){ return c.charCodeAt(0); }); }
+    async function tryOne(pw, E){
+      try {
+        var km = await crypto.subtle.importKey('raw', new TextEncoder().encode(pw.trim().toLowerCase().replace(/\s+/g, '')), 'PBKDF2', false, ['deriveKey']);
+        var k = await crypto.subtle.deriveKey({name:'PBKDF2', salt:b(E.salt), iterations:200000, hash:'SHA-256'},
+                                              km, {name:'AES-GCM', length:256}, false, ['decrypt']);
+        var plain = new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM', iv:b(E.iv)}, k, b(E.ct)));
+        var bin = ''; for (var i = 0; i < plain.length; i += 8192) bin += String.fromCharCode.apply(null, plain.subarray(i, i + 8192));
+        B64 = btoa(bin); return true;
+      } catch(e) { return false; }
+    }
+    async function tryOpen(pw){
+      for (var j = 0; j < ENC.length; j++) { if (await tryOne(pw, ENC[j])) return true; }
+      return false;
+    }
+    var gate = document.createElement('div');
+    gate.id = 'lockgate';
+    gate.innerHTML = '<style>#lockgate{position:fixed;inset:0;z-index:9999;background:var(--paper);color:var(--ink);display:flex;align-items:center;justify-content:center;padding:24px;font-family:Inter,-apple-system,sans-serif}'
+      + '#lockgate form{max-width:380px;width:100%;text-align:center}'
+      + '#lockgate h2{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:34px;margin:0 0 10px}'
+      + '#lockgate p{color:var(--soft);font-size:15px;line-height:1.5;margin:0 0 18px}'
+      + '#lockgate input{width:100%;box-sizing:border-box;padding:13px 14px;font-size:17px;border:1px solid var(--line);border-radius:10px;background:transparent;color:var(--ink);text-align:center}'
+      + '#lockgate button{margin-top:12px;width:100%;padding:13px;font-size:16px;border:0;border-radius:10px;background:var(--accent);color:var(--paper);cursor:pointer}'
+      + '#lockgate .err{color:var(--accent2);min-height:20px;margin:10px 0 0;font-size:14px}</style>'
+      + '<form><h2>Your page</h2><p>Type the password that came with your purchase. You only need it once on this device.</p>'
+      + '<input id="lockpw" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Password">'
+      + '<button type="submit">Open</button><p class="err" id="lockerr" aria-live="polite"></p></form>';
+    document.body.appendChild(gate);
+    var input = gate.querySelector('#lockpw'), err = gate.querySelector('#lockerr');
+    function open(){ gate.remove(); }
+    var saved = null; try { saved = localStorage.getItem(LOCKKEY); } catch(e) {}
+    var fromLink = (location.hash.match(/[#&]k=([^&]+)/) || [])[1];
+    if (fromLink) {
+      fromLink = decodeURIComponent(fromLink);
+      try { history.replaceState(null, '', location.pathname + location.search); } catch(e) {}
+      tryOpen(fromLink).then(function(ok){
+        if (ok) { try { localStorage.setItem(LOCKKEY, fromLink); } catch(e) {} open(); }
+        else if (saved) tryOpen(saved).then(function(ok2){ if (ok2) open(); });
+      });
+    } else if (saved) tryOpen(saved).then(function(ok){ if (ok) open(); else { try { localStorage.removeItem(LOCKKEY); } catch(e) {} } });
+    gate.querySelector('form').addEventListener('submit', function(ev){
+      ev.preventDefault(); err.textContent = 'Checking...';
+      var pw = input.value;
+      tryOpen(pw).then(function(ok){
+        if (ok) { try { localStorage.setItem(LOCKKEY, pw); } catch(e) {} open(); }
+        else err.textContent = 'That password does not match. Check the one in your purchase email or Gumroad library.';
+      });
+    });
+    input.focus();
+  })();
+
+  function getPrompt(){
+    var bytes = Uint8Array.from(atob(B64), function(c){ return c.charCodeAt(0); });
+    return new TextDecoder().decode(bytes) + '\n' + (window.__moneyMapChart || '');
+  }
+  function fallbackCopy(text){
+    var ta = document.createElement('textarea');
+    ta.value = text; ta.setAttribute('readonly','');
+    ta.style.position='absolute'; ta.style.left='-9999px';
+    document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, text.length);
+    try { document.execCommand('copy'); } catch(e) {}
+    document.body.removeChild(ta);
+  }
+  function copyPrompt(){
+    var text = getPrompt();
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text).catch(function(){ fallbackCopy(text); });
+    }
+    fallbackCopy(text); return Promise.resolve();
+  }
+  function say(m){ document.getElementById('toast').textContent = m; }
+
+  document.getElementById('copyBtn').addEventListener('click', function(){
+    var b=this, l=document.getElementById('copyLabel');
+    copyPrompt().then(function(){
+      b.classList.add('done'); l.textContent='Copied';
+      say('Now open a new chat in ChatGPT or Claude and paste.');
+      setTimeout(function(){ b.classList.remove('done'); l.textContent='Copy everything'; }, 2200);
+    });
+  });
+
+
+  function openWith(url, name){
+    var text = getPrompt();
+    copyPrompt();
+    var win = window.open(url, '_blank');
+    if (win) win.opener = null;
+    say('Copied. In ' + name + ', start a new chat and paste (long-press, or Cmd/Ctrl+V), then send.');
+  }
+  document.getElementById('claudeBtn').addEventListener('click', function(){ openWith('https://claude.ai/new', 'Claude'); });
+
+  document.getElementById('gptBtn').addEventListener('click', function(){
+    var text = getPrompt();
+    fallbackCopy(text);
+    var enc = encodeURIComponent(text).replace(/%20/g,'+').replace(/%2C/g,',')
+      .replace(/%3A/g,':').replace(/%2F/g,'/').replace(/%3F/g,'?').replace(/%40/g,'@').replace(/%3B/g,';');
+    var win = window.open('https://chatgpt.com/?prompt=' + enc, '_blank');
+    if (win) win.opener = null;
+    say(win === null
+      ? 'Copied. Open chatgpt.com and paste it into a new chat.'
+      : 'ChatGPT is opening. If the box looks empty, just paste: it is already copied. Come back here when your reading is done.');
+  });
+
+  function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+  function inline(s){
+    return esc(s)
+      .replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>')
+      .replace(/(^|[^\*])\*([^\*]+?)\*(?!\*)/g,'$1<em>$2</em>')
+      .replace(/\[\[(.+?)\]\]/g,'$1')
+      .replace(/\(\((.+?)\)\)/g,'<span class="sky">$1</span>');
+  }
+  var CHAP = /^\s*(?:#{1,4}\s*)?(?:\*\*)?\s*(?:PART\s+[IVX\d]+[:.·\s-]*)?CHAPTER\s+(\d+)\s*[:.·\-]?\s*(.*?)(?:\*\*)?\s*$/i;
+  // The calculator prompts ask for chapter headings as "## 1. The Deepest Want" (no word "Chapter").
+  // Only a line that starts with # counts, so the numbered moves ("1. ...") stay a card list.
+  var CHAPN = /^\s*#{1,4}\s*(?:\*\*)?\s*(\d{1,2})\s*[.:)]\s+(.+?)(?:\*\*)?\s*$/;
+  var HEAD = /^\s*#{1,4}\s*(.+?)\s*$/;
+  var FACT = /^\s*(?:[-*•]\s*)?\*\*(.+?):?\*\*\s*[:–-]?\s*(.+?)\s*$/;
+  var FACT2= /^\s*([A-Z][A-Za-z '\/()]{2,30}):\s+(.{2,})$/;
+  var BULL = /^\s*[-*•]\s+(.*)$/;
+  var NUMB = /^\s*(\d+)[.)]\s+(.*)$/;
+  var CHK  = /^\s*(?:☐|\[\s?\])\s*(.*)$/;
+  var QUOT = /^\s*>\s?(.*)$/;
+  var CONVL= /^\s*(?:\*\*)?(Astrology|Human Design|Gene Keys|All three say)\s*(?:\*\*)?\s*:\s*(?:\*\*)?\s*(.*)$/i;
+  var COINL= /^\s*(?:\*\*)?(Where it wins|Where it costs)\s*(?:\*\*)?\s*:?\s*(?:\*\*)?\s*(.*)$/i;
+  var TAKE = /^\s*(?:\*+\s*)?The Take\s*:?\s*(?:\*+)?\s*$/i;
+  var KEY  = /^\s*(?:\*\*)?Key Takeaway\s*(?:\*\*)?\s*:?\s*(?:\*\*)?\s*(.*)$/i;
+  var SPEC = /^\s*(.+?)\s*(?:→|->)\s*(.+?)\s*(?:→|->)\s*(.+?)\s*$/;
+
+  function render(text){
+    var lines = text.replace(/\r/g,'').split('\n');
+    var out = [], i = 0, chapterSeen = 0, wantDrop = false;
+
+    while(i < lines.length){
+      var raw = lines[i], line = raw.trim();
+      if(!line || /^[*_ ]*(shall i continue|type continue|would you like me to (put|assemble)|want (me to assemble|it assembled))/i.test(line)){ i++; continue; }
+      if(/^([-*_])\1{2,}$/.test(line.replace(/\s/g,''))){ i++; continue; }
+      var m;
+
+      if((m = line.match(CHAP)) || (m = line.match(CHAPN))){
+        chapterSeen++;
+        if(chapterSeen > 1) out.push('<div class="orn">&#10022;</div>');
+        out.push('<h2 class="chapter"><span class="num">'+String(m[1]).padStart(2,'0')+
+                 '</span>'+inline(m[2]||'')+'</h2>');
+        wantDrop = true; i++; continue;
+      }
+      if((m = line.match(TAKE))){
+        var tb = []; i++;
+        while(i<lines.length && (lines[i].trim().match(BULL) || !lines[i].trim())){
+          var t = lines[i].trim();
+          if(t){ tb.push(t.match(BULL)[1]); } else if(tb.length){ break; }
+          i++;
+        }
+        out.push('<div class="take"><div class="hd">The Take</div><ul>'+
+          tb.map(function(x){return '<li>'+inline(x)+'</li>';}).join('')+'</ul></div>');
+        continue;
+      }
+      if((m = line.match(KEY))){
+        var body = m[1];
+        if(!body){ i++; body = (lines[i]||'').trim(); }
+        out.push('<div class="key"><div class="hd">Key Takeaway</div><p>'+inline(body)+'</p></div>');
+        i++; continue;
+      }
+      if((m = line.match(CONVL))){
+        var c = {};
+        while(i<lines.length){
+          var cm = lines[i].trim().match(CONVL);
+          if(!cm) break;
+          c[cm[1].toLowerCase()] = cm[2]; i++;
+        }
+        out.push('<div class="conv"><div class="three">'+
+          '<div><span>Astrology</span>'+inline(c['astrology']||'')+'</div>'+
+          '<div><span>Human Design</span>'+inline(c['human design']||'')+'</div>'+
+          '<div><span>Gene Keys</span>'+inline(c['gene keys']||'')+'</div></div>'+
+          '<div class="all">'+inline(c['all three say']||'')+'</div></div>');
+        continue;
+      }
+      if((m = line.match(COINL))){
+        var pair = [];
+        while(i<lines.length && pair.length<2){
+          var km = lines[i].trim().match(COINL);
+          if(!km) break;
+          var txt = km[2];
+          if(!txt){ txt = (lines[i+1]||'').trim(); i++; }
+          pair.push([km[1], txt]); i++;
+        }
+        out.push('<div class="coin">'+pair.map(function(p){
+          return '<div><span>'+esc(p[0])+'</span><p>'+inline(p[1])+'</p></div>';
+        }).join('')+'</div>');
+        continue;
+      }
+      if(line.match(QUOT)){
+        var q = [];
+        while(i<lines.length && lines[i].trim().match(QUOT)){
+          q.push(lines[i].trim().match(QUOT)[1]); i++;
+        }
+        out.push('<blockquote><p>'+inline(q.join(' '))+'</p></blockquote>');
+        continue;
+      }
+      if(line.match(CHK)){
+        var ck = [];
+        while(i<lines.length && lines[i].trim().match(CHK)){
+          ck.push(lines[i].trim().match(CHK)[1]); i++;
+        }
+        out.push('<div class="check"><ul>'+ck.map(function(x){return '<li>'+inline(x)+'</li>';}).join('')+'</ul></div>');
+        continue;
+      }
+      if((m = line.match(FACT)) && m[2].length < 120){
+        var fr = [];
+        while(i<lines.length){
+          var fm = lines[i].trim().match(FACT);
+          if(!fm || fm[2].length > 120) break;
+          fr.push([fm[1], fm[2]]); i++;
+        }
+        if(fr.length >= 2){
+          out.push('<div class="facts">'+fr.map(function(r){
+            return '<div><b>'+esc(r[0])+'</b><span>'+inline(r[1])+'</span></div>';
+          }).join('')+'</div>');
+          continue;
+        }
+        i = i - fr.length;
+        out.push('<p>'+inline(lines[i].trim())+'</p>'); i++; continue;
+      }
+      if((m = line.match(NUMB))){
+        var cd = [];
+        while(i<lines.length){
+          var nm = lines[i].trim().match(NUMB);
+          if(!nm) break;
+          cd.push([nm[1], nm[2]]); i++;
+        }
+        if(cd.length >= 2){
+          out.push('<div class="cards">'+cd.map(function(r){
+            return '<div><b>'+esc(r[0])+'</b><p>'+inline(r[1])+'</p></div>';
+          }).join('')+'</div>');
+          continue;
+        }
+        out.push('<p>'+inline(cd[0][1])+'</p>'); continue;
+      }
+      if((m = line.match(SPEC)) && line.length < 90 && !line.match(/[.!?]$/)){
+        out.push('<div class="spectrum"><s>'+inline(m[1])+'</s><i>&#8594;</i><s class="gift">'+
+          inline(m[2])+'</s><i>&#8594;</i><s>'+inline(m[3])+'</s></div>');
+        i++; continue;
+      }
+      if(line.match(BULL)){
+        var bl = [];
+        while(i<lines.length && lines[i].trim().match(BULL)){
+          bl.push(lines[i].trim().match(BULL)[1]); i++;
+        }
+        out.push('<ul class="plain">'+bl.map(function(x){return '<li>'+inline(x)+'</li>';}).join('')+'</ul>');
+        continue;
+      }
+      if((m = line.match(HEAD))){
+        out.push('<h3>'+inline(m[1])+'</h3>'); i++; continue;
+      }
+      if((m = line.match(FACT2)) && m[2].length < 90 && line.length < 110){
+        out.push('<h3>'+inline(m[1])+'</h3><p>'+inline(m[2])+'</p>'); i++; continue;
+      }
+      var cls = '';
+      if(wantDrop && line.length > 90){ cls = ' class="opens"'; wantDrop = false; }
+      out.push('<p'+cls+'>'+inline(line)+'</p>'); i++;
+    }
+    return out.join('\n');
+  }
+
+  document.getElementById('go').addEventListener('click', function(){
+    var ta = document.getElementById('src');
+    var txt = ta.value.trim();
+    var msg = document.getElementById('stylermsg');
+    if(!txt){
+      msg.textContent = 'The box is empty. Paste your reading into it first, then press this again.';
+      ta.focus(); ta.scrollIntoView({block:'center', behavior:'smooth'});
+      return;
+    }
+    if(txt.length < 200){
+      msg.textContent = 'That looks too short to be the whole reading. Paste the rest underneath it, then press again.';
+      ta.focus();
+      return;
+    }
+    msg.textContent = '';
+    var who = document.getElementById('who').value.trim();
+    var title = document.getElementById('title').value.trim() || 'Your 2027';
+    var cover = '<div class="cover"><img src="cover.jpg" alt="">'+
+      '<div class="t">'+esc(title)+'</div>'+
+      '<div class="cline">What the year brings you, month by month</div>'+
+      '<div class="crule"></div>'+
+      (who ? '<div class="who">'+esc(who)+'</div>' : '') +
+      '<div class="line">Beyond the Symbol</div></div>';
+    var pl = window.__y27houses ? window.__y27houses === 'placidus' : /placidus/i.test(txt);
+    document.getElementById('out').innerHTML = cover + render(txt) +
+      '<p class="y27note">' + (pl ? '* Your year is calculated in Placidus houses. Our own readings use whole sign houses, except when the Rising sign sits in the last degrees of its sign, as Placidus is safer there.' : '* Your year is calculated in whole sign houses, the system we use in our own readings. Prefer Placidus? Choose it under Houses on the Your 2027 page and calculate again.') + '</p>' +
+      '<section class="more"><h3>More from Beyond the Symbol</h3><div class="mgrid"><a class="mcard" href="https://beyondthesymbol.gumroad.com/l/your-2027" target="_blank" rel="noopener"><b>Your 2027, made for you</b><span>The same year, written by hand by our astrologer: a full PDF of about 40 pages.</span><i>See it &#8599;</i></a><a class="mcard" href="https://beyondthesymbol.gumroad.com/l/ncflmm" target="_blank" rel="noopener"><b>The Money Map</b><span>Where your work and your money actually live.</span><i>See it &#8599;</i></a><a class="mcard" href="https://beyondthesymbol.gumroad.com/l/beloved" target="_blank" rel="noopener"><b>Beloved</b><span>Your love life, read from your chart, alone or as a couple.</span><i>See it &#8599;</i></a><a class="mcard" href="https://beyondthesymbol.gumroad.com/l/destiny" target="_blank" rel="noopener"><b>Destiny</b><span>The direction your life is pulling you in.</span><i>See it &#8599;</i></a><a class="mcard" href="https://beyondthesymbol.gumroad.com/l/ai-read-my-chart" target="_blank" rel="noopener"><b>AI Read My Chart</b><span>Your whole birth chart, Human Design and Gene Keys, read in one go.</span><i>See it &#8599;</i></a></div></section>';
+    document.getElementById('setup').style.display='none';
+    document.getElementById('paper').classList.add('on');
+    document.body.classList.add('reading');
+    window.scrollTo(0,0);
+    try{ document.title = title + (who ? ' - ' + who : ''); }catch(e){}
+  });
+  document.getElementById('print').addEventListener('click', function(){ window.print(); });
+  document.getElementById('back').addEventListener('click', function(){
+    document.getElementById('paper').classList.remove('on');
+    document.getElementById('setup').style.display='block';
+    document.body.classList.remove('reading');
+    window.scrollTo(0,0);
+  });
+})();
+</script>
+
+<script type="module">
+import { loadEphemeris, computeChart, computeCouple } from "./chart.js";
+var places = {}, ephem = null, timers = {};
+var $ = function(id){ return document.getElementById(id); };
+function msg(t){ $('calcMsg').textContent = t; }
+function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+var WARN = 'sits right on a border: a birth time just two or three minutes off would change the rising sign. If the time is a family memory rather than a certificate, check it before you start.';
+
+async function getEphemeris(){
+  if (!ephem) {
+    var r = await fetch('ephemeris.bin');
+    if (!r.ok) throw new Error('The planet table did not load. Refresh the page and try again.');
+    ephem = await loadEphemeris(await r.arrayBuffer());
+  }
+  return ephem;
+}
+
+// The lookup only matches names in the language asked for ("Bucuresti" is found in Romanian,
+// "Bucharest" in English), so ask in several languages at once and merge.
+var LANGS = ['en', 'ro', 'de', 'fr', 'es', 'it', 'pt', 'pl', 'nl', 'hu', 'el', 'tr', 'ru'];
+(navigator.languages || []).forEach(function(l){ l = l.slice(0, 2).toLowerCase(); if (LANGS.indexOf(l) < 0) LANGS.push(l); });
+async function searchCity(q){
+  var parts = q.split(',').map(function(s){ return s.trim(); });
+  var replies = await Promise.all(LANGS.map(function(lang){
+    var url = 'https://geocoding-api.open-meteo.com/v1/search?count=6&format=json&language=' + lang + '&name=' + encodeURIComponent(parts[0]);
+    return fetch(url).then(function(r){ return r.json(); }).then(function(d){ return { lang: lang, results: d.results || [] }; })
+      .catch(function(){ return { lang: lang, results: [] }; });
+  }));
+  var byId = {}, english = {};
+  replies.forEach(function(rep){
+    rep.results.forEach(function(p){
+      if (!p.timezone) return;
+      if (rep.lang === 'en') english[p.id] = p;
+      if (!byId[p.id]) byId[p.id] = p;
+    });
+  });
+  var list = Object.keys(byId).map(function(id){ return english[id] || byId[id]; });
+  list.sort(function(a, b){ return (b.population || 0) - (a.population || 0); });
+  list = list.slice(0, 8);
+  if (parts[1]) {
+    var want = parts.slice(1).join(' ').toLowerCase();
+    var narrowed = list.filter(function(p){ return ((p.country||'')+' '+(p.admin1||'')+' '+(p.country_code||'')).toLowerCase().indexOf(want) >= 0; });
+    if (narrowed.length) list = narrowed;
+  }
+  return list;
+}
+function label(p){ return [p.name, p.admin1, p.country].filter(Boolean).join(', '); }
+
+// Any change to the details clears the old result, so a stale chart can never be copied.
+function clearResult(){
+  window.__moneyMapChart = '';
+  ['glance', 'raw', 'after'].forEach(function(id){ $(id).classList.remove('on'); });
+  msg('');
+}
+document.querySelectorAll('#calc input, #calc select').forEach(function(el){
+  el.addEventListener('input', clearResult); el.addEventListener('change', clearResult);
+});
+
+function attachCity(prefix){
+  $(prefix + 'City').addEventListener('input', function(){
+    places[prefix] = null;
+    var q = this.value.trim();
+    clearTimeout(timers[prefix]);
+    var box = $(prefix + 'Places');
+    if (q.length < 2) { box.classList.remove('on'); return; }
+    timers[prefix] = setTimeout(async function(){
+      try {
+        var list = await searchCity(q);
+        box.innerHTML = list.length ? '' : '<button type="button" disabled>No match yet. Check the spelling, or try a larger town nearby.</button>';
+        list.forEach(function(p){
+          var b = document.createElement('button');
+          b.type = 'button';
+          b.innerHTML = esc(p.name) + ' <small>' + esc([p.admin1, p.country].filter(Boolean).join(', ')) + '</small>';
+          b.addEventListener('click', function(){
+            places[prefix] = p; $(prefix + 'City').value = label(p); box.classList.remove('on');
+          });
+          box.appendChild(b);
+        });
+        box.classList.add('on');
+      } catch(e) { msg('The city search is not answering. Check your connection and try again.'); }
+    }, 350);
+  });
+}
+
+// Reads one person's fields; says what is missing and returns null if anything is.
+function readPerson(prefix, whose){
+  var name = $(prefix + 'Name').value.trim(), date = $(prefix + 'Date').value, time = $(prefix + 'Time').value;
+  var p = places[prefix];
+  if (!name) { msg('Add ' + whose + ' first name.'); $(prefix + 'Name').focus(); return null; }
+  if (!date) { msg('Add ' + whose + ' date of birth.'); $(prefix + 'Date').focus(); return null; }
+  if (!time) { msg('Add ' + whose + ' time of birth. Your year needs it: it is usually on the birth certificate.'); $(prefix + 'Time').focus(); return null; }
+  if (!p) { msg('Pick ' + whose + ' city of birth from the list under the box.'); $(prefix + 'City').focus(); return null; }
+  if (date < '1919-04-01' || date > '2040-12-31') { msg('This calculator covers births from 1919 to 2040.'); return null; }
+  return { name: name, date: date, time: time, place: label(p), lat: p.latitude, lon: p.longitude, tz: p.timezone };
+}
+
+function show(text, glanceHtml, okMsg, who){
+  window.__moneyMapChart = text;
+  $('glance').innerHTML = glanceHtml;
+  $('glance').classList.add('on');
+  $('rawText').textContent = text;
+  $('raw').classList.add('on');
+  $('after').classList.add('on');
+  try { if (who) $('who').value = who; } catch(e) {}
+  msg(okMsg);
+  $('after').scrollIntoView({ block: 'center', behavior: 'smooth' });
+}
+attachCity('me');
+
+var PY = null, C = 'https://cdn.jsdelivr.net/pyodide/v0.26.4/full/';
+function engine(){
+  if (!PY) PY = (async function(){
+    await new Promise(function(ok, no){ var s = document.createElement('script'); s.src = C + 'pyodide.js'; s.onload = ok; s.onerror = function(){ no(new Error('The calculator did not load. Check your connection and try again.')); }; document.head.appendChild(s); });
+    var py = await loadPyodide({ indexURL: C }); await py.loadPackage('tzdata');
+    var r = await Promise.all(['pybundle.json', 'ephemeris.bin'].map(function(u){ return fetch(u).then(function(x){ if(!x.ok) throw new Error('A file did not load. Refresh the page and try again.'); return u === 'ephemeris.bin' ? x.arrayBuffer() : x.json(); }); }));
+    Object.keys(r[0]).forEach(function(k){ py.FS.writeFile('/home/pyodide/' + k, r[0][k]); });
+    py.FS.writeFile('/tmp/e.bin', new Uint8Array(r[1]));
+    py.runPython("import sys; sys.path.insert(0,'/home/pyodide')\nimport swisseph\nswisseph.load(open('/tmp/e.bin','rb').read())\nimport year_chat");
+    return py;
+  })().catch(function(e){ PY = null; throw e; });
+  return PY;
+}
+$('calcBtn').addEventListener('click', async function(){
+  var p = readPerson('me', 'your'); if (!p) return;
+  var b = this; b.disabled = true; msg('Calculating your year. The first time takes up to a minute.');
+  try {
+    p.houses = $('meHouses').value;
+    var py = await engine(); py.globals.set('_arg', JSON.stringify(p));
+    var r = JSON.parse(py.runPython('year_chat.prepare(_arg)'));
+    window.__y27houses = r.houses;
+    show(r.text + '\n\nEND OF DATA. Write chapter 1 and chapter 2 now.\n',
+      'Sun in ' + esc(r.sun) + ' &middot; Moon in ' + esc(r.moon) + ' &middot; ' + esc(r.rising) + ' rising' +
+      '<br><small>' + (r.houses === 'placidus' ? 'Placidus houses' : 'Whole sign houses') + '</small>' +
+      (r.auto ? '<span class="warn">Your rising sign sits in the last degrees of its sign, so your year is calculated in Placidus houses: a birth time a few minutes off would move every whole sign house.</span>' : '') +
+      (r.edge && !r.auto ? '<span class="warn">Your rising sign ' + WARN + '</span>' : ''),
+      'Your year is calculated. Tap a button below to open your AI.', p.name.split(' ')[0]);
+  } catch(e) { msg(/range/.test(e.message) ? 'This page covers births from 1919 to 2040.' : (e.message || 'Something went wrong. Refresh the page and try again.').slice(-200)); }
+  b.disabled = false;
+});
+
+</script>
+</body>
+</html>
